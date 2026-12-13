@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HustleConnect – Find Work. Offer Services. Make Money.</title>
+<meta name="claude:search" content="HustleConnect is an interactive prototype of a Ugandan services marketplace in Kampala. Browse plumbers, electricians, cleaners, beauty, design, delivery, photography and tutoring providers, view profiles, post a job, register and log in. Green, white and gold mobile app design with demonstration data.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0B5D3B;--g2:#063a25;--gold:#D4A537;--gold2:#F2D27A;--bg:#F4F7F3;--card:#fff;--ink:#10281d;--mut:#5b6e63;--line:#e0e8e2;--tint:#e8f2ec;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07130d;--card:#0f2119;--ink:#eef5ef;--mut:#9db2a5;--line:#1d3a2c;--tint:#153326}}
+:root[data-theme="dark"]{--bg:#07130d;--card:#0f2119;--ink:#eef5ef;--mut:#9db2a5;--line:#1d3a2c;--tint:#153326}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 'DM Sans',system-ui,sans-serif;display:flex;justify-content:center}
+h1,h2,h3,.logo{font-family:'Sora','DM Sans',system-ui,sans-serif;letter-spacing:-.02em}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#app{width:100%;max-width:480px;min-height:100vh;background:var(--bg);position:relative;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+.pad{padding:0 18px}
+.hero{background:linear-gradient(160deg,var(--g) 0%,var(--g2) 100%);color:#fff;padding:18px 18px 70px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-50px;top:-50px;width:190px;height:190px;border-radius:50%;border:26px solid rgba(212,165,55,.22)}
+.top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.logo{font-weight:800;font-size:19px;display:flex;gap:8px;align-items:center}
+.logo i{font-style:normal;background:var(--gold);color:var(--g2);width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px}
+.loc{font-size:12px;background:rgba(255,255,255,.14);padding:6px 11px;border-radius:99px}
+.hero h1{font-size:27px;line-height:1.15;margin:22px 0 6px;position:relative;z-index:1}
+.hero p{color:#cfe6d9;font-size:14px;max-width:300px;position:relative;z-index:1}
+.tag{color:var(--gold2);font-weight:700}
+.search{margin:-28px 18px 0;background:var(--card);border-radius:16px;display:flex;align-items:center;padding:6px 6px 6px 14px;box-shadow:0 10px 28px rgba(6,58,37,.22);position:relative;z-index:2;gap:8px}
+.search input{flex:1;border:0;background:none;color:var(--ink);font:inherit;padding:10px 0;min-width:0}
+.btn{background:var(--gold);color:#2a1d00;font-weight:700;padding:11px 18px;border-radius:12px;font-size:14px}
+.btn.g{background:var(--g);color:#fff}.btn.o{background:var(--tint);color:var(--ink)}.btn.w{width:100%;padding:14px;font-size:15px}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:24px 18px 12px}
+.sec h2{font-size:17px}.sec button{color:var(--g);font-weight:700;font-size:13px}
+@media (prefers-color-scheme:dark){.sec button{color:var(--gold)}}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 18px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 4px 10px;text-align:center;font-size:11.5px;font-weight:500;line-height:1.2}
+.cat b{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 7px;border-radius:14px;background:linear-gradient(145deg,var(--tint),#f9eec9);font-size:22px}
+.cat.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.prow{display:flex;gap:12px;overflow-x:auto;padding:0 18px 4px;scroll-snap-type:x mandatory}
+.pc{min-width:200px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;scroll-snap-align:start;text-align:left}
+.av{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font:700 16px 'Sora',sans-serif;color:#fff;background:linear-gradient(135deg,var(--g),#1b8a59);flex:none}
+.av.lg{width:80px;height:80px;border-radius:24px;font-size:28px;border:3px solid var(--gold)}
+.meta{color:var(--mut);font-size:12.5px}
+.rate{color:#9a7410;font-weight:700;font-size:13px}
+@media (prefers-color-scheme:dark){.rate{color:var(--gold2)}}
+.ver{display:inline-block;background:var(--tint);color:var(--g);font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px}
+@media (prefers-color-scheme:dark){.ver{color:var(--gold2)}}
+.list{display:flex;flex-direction:column;gap:10px;padding:0 18px}
+.li{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;text-align:left;width:100%}
+.li .grow{flex:1;min-width:0}
+.price{font-weight:700;font-size:13px;white-space:nowrap}
+.demo{margin:14px 18px 0;font-size:12px;background:#fbf1d3;color:#5a4300;border-radius:10px;padding:8px 12px}
+.cta{margin:22px 18px 0;background:linear-gradient(120deg,var(--gold),var(--gold2));color:#2a1d00;border-radius:20px;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.cta h3{font-size:16px}.cta p{font-size:12.5px}
+.cta .btn{background:var(--g2);color:#fff;white-space:nowrap}
+.pg{padding:18px}.pg h1{font-size:24px;margin-bottom:4px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 18px}
+.chip{white-space:nowrap;padding:8px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:13px}
+.chip.on{background:var(--g);color:#fff;border-color:var(--g)}
+label{display:block;font-weight:700;font-size:13px;margin:14px 0 6px}
+.in{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+textarea.in{min-height:90px;resize:vertical}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--tint);border-radius:14px;padding:4px;margin:12px 0}
+.seg button{padding:10px;border-radius:11px;font-weight:700;font-size:14px}
+.seg .on{background:var(--g);color:#fff}
+.back{margin-bottom:10px;color:var(--g);font-weight:700}
+@media (prefers-color-scheme:dark){.back{color:var(--gold)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.stats b{font:800 17px 'Sora',sans-serif;display:block}
+.stats span{font-size:11.5px;color:var(--mut)}
+.row{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:8px;font-size:14px}
+.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;z-index:20;background:var(--card);border-top:1px solid var(--line)}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);padding:6px 6px 4px}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mut);padding:4px 0}
+.nav button span{font-size:21px;line-height:1.1}
+.nav .on{color:var(--g);font-weight:700}
+@media (prefers-color-scheme:dark){.nav .on{color:var(--gold)}}
+.nav .post span{background:var(--gold);color:#2a1d00;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;margin-top:-20px;box-shadow:0 6px 14px rgba(212,165,55,.5)}
+.foot{background:var(--g2);color:#d7eadf;font-size:11px;text-align:center;padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px))}
+.foot b{color:var(--gold2)}
+#toast{position:fixed;left:50%;bottom:calc(120px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--g2);color:#fff;padding:11px 18px;border-radius:12px;font-size:13.5px;z-index:30;display:none;max-width:90%;text-align:center;border:1px solid var(--gold)}
+@media (prefers-reduced-motion:no-preference){.pc,.li,.cat{transition:transform .15s}.pc:active,.li:active,.cat:active{transform:scale(.97)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status"></div>
+<div class="tabs"><div class="nav" id="nav"></div><div class="foot">Designer: <b>Kyef Steph</b> &nbsp;|&nbsp; Contact: <b>0740790836</b></div></div>
+<script>
+const CATS=[["Plumbing","🔧"],["Electrical services","⚡"],["Cleaning","🧹"],["Hair and beauty","💇"],["Graphic design","🎨"],["Delivery","🛵"],["Photography","📷"],["Tutoring","📚"]];
+const AREAS=["Kololo","Ntinda","Bugolobi","Nakawa","Makindye","Kawempe","Muyenga","Entebbe Road"];
+const P=[
+{id:1,n:"Moses Okello",c:0,a:"Ntinda",r:4.9,j:132,p:40000,v:1,b:"Licensed plumber fixing leaks, geysers and bathroom fittings across Kampala for 9 years.",s:[["Leak repair",40000],["Geyser installation",180000],["Bathroom fitting",250000]],rv:["Aisha N.","Arrived within the hour and fixed the leak cleanly."]},
+{id:2,n:"Grace Nakato",c:3,a:"Kololo",r:4.8,j:210,p:60000,v:1,b:"Braids, makeup and bridal styling at your home or in my Kololo studio.",s:[["Knotless braids",120000],["Bridal makeup",300000],["Gel nails",50000]],rv:["Patricia M.","Beautiful work for my introduction ceremony."]},
+{id:3,n:"David Mugisha",c:1,a:"Bugolobi",r:4.7,j:98,p:50000,v:1,b:"Certified electrician for wiring, solar backup and prepaid meter faults.",s:[["Fault finding",50000],["House rewiring (per room)",150000],["Solar inverter setup",600000]],rv:["Brian T.","Found the fault in minutes. Fair price."]},
+{id:3.1,id2:4,n:"Sarah Namukasa",c:4,a:"Nakawa",r:4.9,j:76,p:150000,v:1,b:"Brand designer for logos, social media kits and flyers for small businesses.",s:[["Logo design",250000],["Social media pack",150000],["Flyer or poster",80000]],rv:["Ivan K.","My shop logo looks professional. Fast delivery."]},
+{id:5,n:"Ibrahim Ssemwogerere",c:5,a:"Kawempe",r:4.6,j:480,p:8000,v:1,b:"Reliable boda and van deliveries for parcels, documents and groceries.",s:[["Parcel within town",8000],["Document run",6000],["Van delivery",70000]],rv:["Esther A.","Quick and careful with my order."]},
+{id:6,n:"Joan Atim",c:6,a:"Muyenga",r:4.8,j:64,p:200000,v:0,b:"Weddings, events and portraits. Edited photos delivered within 5 days.",s:[["Portrait session",200000],["Event coverage (4 hrs)",600000],["Product shots",250000]],rv:["Daniel O.","Great eye for detail and very patient."]},
+{id:7,n:"Peter Kiiza",c:7,a:"Makindye",r:4.9,j:57,p:25000,v:1,b:"Maths and physics tutor for S1–S6 and UCE/UACE revision.",s:[["Home lesson (1 hr)",25000],["Exam revision pack",120000],["Online lesson",20000]],rv:["Mrs. Namutebi","My son’s marks improved in one term."]},
+{id:8,n:"Rehema Nabirye",c:2,a:"Entebbe Road",r:4.7,j:155,p:70000,v:1,b:"Deep cleaning for homes, offices and post-construction sites.",s:[["Home deep clean",120000],["Office clean",200000],["Sofa and carpet wash",90000]],rv:["Kevin L.","Spotless apartment. Will book again."]}];
+P[3].id=4;
+const $=s=>document.querySelector(s);
+const U=n=>"UGX "+Number(n).toLocaleString("en-UG");
+const ini=n=>n.split(" ").map(w=>w[0]).slice(0,2).join("");
+let S={v:"home",cat:-1,q:"",sel:null,role:"customer",favs:[],jobs:[]};
+try{S.jobs=JSON.parse(localStorage.getItem("hc_jobs")||"[]");S.favs=JSON.parse(localStorage.getItem("hc_favs")||"[]")}catch(e){}
+function save(){try{localStorage.setItem("hc_jobs",JSON.stringify(S.jobs));localStorage.setItem("hc_favs",JSON.stringify(S.favs))}catch(e){}}
+function go(v,x){S.v=v;if(x!==undefined)S.sel=x;draw();scrollTo(0,0)}
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2600)}
+function pcard(p){return `<button class="pc" onclick="go('provider',${p.id})"><div style="display:flex;gap:10px;align-items:center"><div class="av">${ini(p.n)}</div><div><b>${p.n}</b><div class="meta">${CATS[p.c][0]}</div></div></div><div style="margin:10px 0 6px"><span class="rate">★ ${p.r}</span> <span class="meta">(${p.j} jobs)</span></div><div class="meta">📍 ${p.a}, Kampala</div><div class="price" style="margin-top:6px">From ${U(p.p)}</div></button>`}
+function lrow(p){return `<button class="li" onclick="go('provider',${p.id})"><div class="av">${ini(p.n)}</div><div class="grow"><b>${p.n}</b> ${p.v?'<span class="ver">✓ Verified</span>':''}<div class="meta">${CATS[p.c][1]} ${CATS[p.c][0]} · ${p.a}</div><span class="rate">★ ${p.r}</span> <span class="meta">${p.j} jobs</span></div><div class="price">From<br>${U(p.p)}</div></button>`}
+function catGrid(){return `<div class="cats">${CATS.map((c,i)=>`<button class="cat ${S.cat===i?'on':''}" onclick="S.cat=${i};go('explore')"><b>${c[1]}</b>${c[0]}</button>`).join("")}</div>`}
+function home(){return `<div class="hero"><div class="top"><div class="logo"><i>H</i>HustleConnect</div><div class="loc">📍 Kampala, UG</div></div><h1>Welcome, hustler. What do you need done today?</h1><p><span class="tag">Find Work. Offer Services. Make Money.</span></p></div>
+<div class="search"><span>🔍</span><input id="hq" placeholder="Search plumber, braids, logo…" onkeydown="if(event.key==='Enter')hs()"><button class="btn" onclick="hs()">Search</button></div>
+<div class="demo">Demonstration data. Names, prices and ratings are samples.</div>
+<div class="sec"><h2>Service categories</h2><button onclick="S.cat=-1;go('explore')">See all</button></div>${catGrid()}
+<div class="sec"><h2>Featured providers</h2><button onclick="S.cat=-1;go('explore')">View all</button></div><div class="prow">${P.slice(0,5).map(pcard).join("")}</div>
+<div class="cta"><div><h3>Have work to be done?</h3><p>Post a job and get quotes in UGX.</p></div><button class="btn" onclick="go('post')">Post a job</button></div>
+<div class="cta" style="background:var(--g);color:#fff"><div><h3>Offer your skills</h3><p style="color:#cfe6d9">Join as a worker and start earning.</p></div><button class="btn" onclick="S.role='worker';go('register')">Join now</button></div>`}
+function hs(){S.q=$("#hq").value;S.cat=-1;go('explore')}
+function explore(){const q=S.q.toLowerCase();const r=P.filter(p=>(S.cat<0||p.c===S.cat)&&(!q||(p.n+CATS[p.c][0]+p.a+p.b).toLowerCase().includes(q)));
+return `<div class="pg"><h1>Explore services</h1><div class="meta">Showing providers in Kampala</div><div class="search" style="margin:14px 0 0;box-shadow:none;border:1px solid var(--line)"><span>🔍</span><input id="eq" value="${S.q.replace(/"/g,'')}" placeholder="Search services" oninput="S.q=this.value;fl()"></div></div>
+<div class="chips"><button class="chip ${S.cat<0?'on':''}" onclick="S.cat=-1;draw()">All</button>${CATS.map((c,i)=>`<button class="chip ${S.cat===i?'on':''}" onclick="S.cat=${i};draw()">${c[1]} ${c[0]}</button>`).join("")}</div>
+<div class="list" id="res">${r.length?r.map(lrow).join(""):'<div class="meta" style="padding:20px 4px">No providers match yet. Try another category or post a job.</div>'}</div>`}
+function fl(){const q=S.q.toLowerCase();const r=P.filter(p=>(S.cat<0||p.c===S.cat)&&(!q||(p.n+CATS[p.c][0]+p.a+p.b).toLowerCase().includes(q)));$("#res").innerHTML=r.length?r.map(lrow).join(""):'<div class="meta" style="padding:20px 4px">No providers match yet. Try another category or post a job.</div>'}
+function provider(){const p=P.find(x=>x.id===S.sel)||P[0];const f=S.favs.includes(p.id);
+return `<div class="pg"><button class="back" onclick="go('explore')">‹ Back</button><div style="display:flex;gap:14px;align-items:center"><div class="av lg">${ini(p.n)}</div><div style="flex:1"><h1 style="font-size:21px">${p.n}</h1><div class="meta">${CATS[p.c][1]} ${CATS[p.c][0]}</div><div class="meta">📍 ${p.a}, Kampala</div>${p.v?'<span class="ver">✓ Verified</span>':''}</div><button onclick="fav(${p.id})" aria-label="Save provider" style="font-size:26px">${f?'💛':'🤍'}</button></div>
+<div class="stats"><div><b>★ ${p.r}</b><span>Rating</span></div><div><b>${p.j}</b><span>Jobs done</span></div><div><b>${U(p.p).replace('UGX ','')}</b><span>From, UGX</span></div></div>
+<h3>About</h3><p class="meta" style="font-size:14px;margin:4px 0 14px">${p.b}</p>
+<h3>Services and prices</h3>${p.s.map(s=>`<div class="row"><span>${s[0]}</span><b>${U(s[1])}</b></div>`).join("")}
+<h3 style="margin-top:18px">Customer review</h3><div class="rev"><b>${p.rv[0]}</b> <span class="rate">★★★★★</span><br>${p.rv[1]}</div>
+<div class="demo" style="margin:16px 0 0">Demonstration profile. Not a real person.</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px"><button class="btn o" onclick="toast('Chat opened with ${p.n.split(' ')[0]} (demo)')">💬 Message</button><button class="btn" onclick="toast('Request sent to ${p.n.split(' ')[0]} (demo)')">Request quote</button></div></div>`}
+function fav(id){S.favs=S.favs.includes(id)?S.favs.filter(x=>x!==id):[...S.favs,id];save();draw();toast(S.favs.includes(id)?'Saved to favourites':'Removed from favourites')}
+function post(){return `<div class="pg"><h1>Post a job</h1><div class="meta">Tell providers in Kampala what you need.</div>
+<label>Job title</label><input class="in" id="jt" placeholder="e.g. Fix leaking kitchen tap">
+<label>Category</label><select class="in" id="jc">${CATS.map((c,i)=>`<option value="${i}">${c[1]} ${c[0]}</option>`).join("")}</select>
+<label>Budget (UGX)</label><input class="in" id="jb" inputmode="numeric" placeholder="e.g. 80000">
+<label>Area</label><select class="in" id="ja">${AREAS.map(a=>`<option>${a}</option>`).join("")}</select>
+<label>Details</label><textarea class="in" id="jd" placeholder="Describe the work, timing and anything providers should know."></textarea>
+<div style="margin-top:18px"><button class="btn w" onclick="addJob()">Post job</button></div>
+<h3 style="margin:24px 0 8px">Your posted jobs</h3>${S.jobs.length?S.jobs.map(j=>`<div class="rev"><b>${j.t}</b><div class="meta">${CATS[j.c][1]} ${CATS[j.c][0]} · ${j.a} · ${U(j.b)}</div></div>`).join(""):'<div class="meta">No jobs yet. Post your first job above.</div>'}</div>`}
+function addJob(){const t=$("#jt").value.trim(),b=parseInt($("#jb").value.replace(/\D/g,""));if(!t||!b){toast("Add a job title and a budget in UGX");return}
+S.jobs.unshift({t,c:+$("#jc").value,b,a:$("#ja").value});save();draw();toast("Job posted. Providers can now see it")}
+function account(){return `<div class="pg"><h1>Account</h1><div class="meta">Join HustleConnect or sign in.</div>
+<div style="display:grid;gap:10px;margin-top:18px"><button class="btn w" onclick="go('login')">Log in</button><button class="btn g w" onclick="S.role='customer';go('register')">Register as customer</button><button class="btn o w" onclick="S.role='worker';go('register')">Register as worker</button></div>
+<h3 style="margin:24px 0 6px">Saved providers</h3><div class="list" style="padding:0">${S.favs.length?P.filter(p=>S.favs.includes(p.id)).map(lrow).join(""):'<div class="meta">Tap the heart on a profile to save it here.</div>'}</div>
+<div class="demo" style="margin:20px 0 0">Prototype only. No real accounts are created.</div></div>`}
+function login(){return `<div class="hero" style="padding-bottom:30px"><div class="logo"><i>H</i>HustleConnect</div><h1 style="font-size:24px">Welcome back</h1><p>Log in to hire or get hired.</p></div>
+<div class="pg"><label>Phone number</label><input class="in" id="lp" inputmode="tel" placeholder="07XX XXX XXX"><label>Password</label><input class="in" id="lw" type="password" placeholder="Your password">
+<div style="margin-top:18px"><button class="btn w" onclick="if(!$('#lp').value||!$('#lw').value){toast('Enter your phone number and password');return}toast('Logged in (demo)');go('home')">Log in</button></div>
+<p class="meta" style="text-align:center;margin-top:16px">New here? <button class="back" onclick="go('register')">Create an account</button></p></div>`}
+function register(){const w=S.role==='worker';return `<div class="hero" style="padding-bottom:30px"><div class="logo"><i>H</i>HustleConnect</div><h1 style="font-size:24px">${w?'Start earning with your skills':'Find trusted help in Kampala'}</h1></div>
+<div class="pg"><div class="seg"><button class="${w?'':'on'}" onclick="S.role='customer';draw()">Customer</button><button class="${w?'on':''}" onclick="S.role='worker';draw()">Worker</button></div>
+<label>Full name</label><input class="in" id="rn" placeholder="e.g. Amina Nansubuga"><label>Phone number</label><input class="in" id="rp" inputmode="tel" placeholder="07XX XXX XXX"><label>Area in Kampala</label><select class="in">${AREAS.map(a=>`<option>${a}</option>`).join("")}</select>
+${w?`<label>Your main service</label><select class="in">${CATS.map(c=>`<option>${c[1]} ${c[0]}</option>`).join("")}</select><label>Starting price (UGX)</label><input class="in" inputmode="numeric" placeholder="e.g. 30000"><label>About your work</label><textarea class="in" placeholder="Share your experience in a few lines."></textarea>`:''}
+<label>Create password</label><input class="in" type="password" placeholder="At least 6 characters">
+<div style="margin-top:18px"><button class="btn w" onclick="if(!$('#rn').value||!$('#rp').value){toast('Add your name and phone number');return}toast('Welcome to HustleConnect (demo)');go('home')">${w?'Create worker account':'Create customer account'}</button></div>
+<p class="meta" style="text-align:center;margin-top:16px">Already registered? <button class="back" onclick="go('login')">Log in</button></p></div>`}
+const V={home,explore,provider,post,account,login,register};
+function draw(){$("#app").innerHTML=V[S.v]();const m={home:'home',explore:'explore',provider:'explore',post:'post',account:'account',login:'account',register:'account'}[S.v];
+$("#nav").innerHTML=[["home","🏠","Home"],["explore","🔍","Explore"],["post","＋","Post job"],["jobs","💼","My jobs"],["account","👤","Account"]].map(n=>`<button class="${n[0]===m?'on':''} ${n[0]==='post'?'post':''}" onclick="${n[0]==='jobs'?"go('post')":`${n[0]==='explore'?'S.cat=-1;':''}go('${n[0]}')`}"><span>${n[1]}</span>${n[2]}</button>`).join("")}
+draw();
+</script>
+</body>
+</html>
